@@ -25,7 +25,7 @@ Una guida introduttiva per chi vuole conoscere le cascate dell’Iguazú e orien
 
 Le schede dei percorsi sono contenuti provvisori inseriti direttamente nell’HTML per valutare la composizione. La sorgente strutturata definitiva è ancora da scegliere; la bozza di schema è in `dati/SCHEMA.md`.
 
-La sezione “Avvistamenti recenti” in `flora-e-fauna.html` interroga l’API pubblica di [iNaturalist](https://api.inaturalist.org/v2/docs/), senza chiave, quando si apre la pagina o si preme “Aggiorna”. Mostra le specie animali con osservazioni verificate degli ultimi 30 giorni entro 25 km dalle cascate; usa soltanto dati con licenza [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.it), non mostra nomi degli osservatori o coordinate precise e collega alla ricerca iNaturalist. Il riquadro gestisce caricamento, dati, nessun risultato ed errore.
+La sezione “Avvistamenti recenti” in `flora-e-fauna.html` interroga l’API pubblica di [iNaturalist](https://api.inaturalist.org/v1/docs/), senza chiave, quando si apre la pagina o si preme “Aggiorna”. Mostra le specie animali con osservazioni verificate degli ultimi 30 giorni entro 25 km dalle cascate; riporta conteggi aggregati senza riprodurre immagini, non mostra nomi degli osservatori o coordinate precise e collega alla ricerca iNaturalist. Il riquadro gestisce caricamento, dati, nessun risultato ed errore.
 
 ## Libreria da CDN
 

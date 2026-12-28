@@ -41,12 +41,32 @@ erDiagram
 
 ## API esterna: osservazioni iNaturalist
 
-- **Endpoint:** `GET https://api.inaturalist.org/v2/observations/species_counts`.
+- **Endpoint:** `GET https://api.inaturalist.org/v1/observations/species_counts`.
 - **Autenticazione:** nessuna chiave per la lettura delle osservazioni pubbliche.
-- **Filtri:** coordinate approssimative delle cascate (`lat=-25.6953`, `lng=-54.4367`), raggio di 25 km, ultimi 30 giorni, sole specie del regno animale, qualità `research`, licenza `CC-BY-NC`.
+- **Filtri:** coordinate approssimative delle cascate (`lat=-25.6953`, `lng=-54.4367`), raggio di 25 km, ultimi 30 giorni, sole specie del regno animale, qualità `research`.
 - **Campi usati:** `results[].taxon.id`, `results[].taxon.name`, `results[].taxon.preferred_common_name`, `results[].count`.
 - **Aggiornamento:** alla visita della pagina e con il pulsante “Aggiorna”; il conteggio è una fotografia dei dati iNaturalist disponibili al momento della richiesta, non un flusso continuo.
 - **Visualizzazione:** nome comune (se disponibile), nome scientifico, numero di osservazioni e collegamento ai risultati iNaturalist per la specie nell’area.
 - **Privacy:** il sito non mostra nomi degli osservatori né coordinate precise.
-- **Fonte e licenza:** [iNaturalist API](https://api.inaturalist.org/v2/docs/); sono richiesti solo record con licenza [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.it). L’attribuzione e le note di licenza compaiono accanto alla sezione.
+- **Fonte e licenza:** [iNaturalist API](https://api.inaturalist.org/v1/docs/); si mostrano conteggi aggregati senza immagini. Le licenze dei singoli record sono indicate su iNaturalist.
 - **Stati della sezione:** caricamento, risultati, nessun risultato e errore; il problema dell’API resta confinato al riquadro.
+
+## Percorsi da Google Fogli
+
+La pagina `percorsi.html` legge il CSV pubblicato dal foglio Google tramite `percorsi.js`.
+
+Le intestazioni previste sono `nome`, `paese`, `parco`, `tipo`, `distanza`, `descrizione`, `link`. Sono necessari `nome`, `paese` e `descrizione`. I paesi visualizzati sono Argentina e Brasile.
+
+I dati sono richiesti a ogni caricamento della pagina. In caso di errore rimangono visibili le schede della bozza HTML con un messaggio di avviso. Il nome del parco è riportato nelle intestazioni delle due sezioni.
+
+## Flora e fauna da Google Fogli
+
+La pagina `flora-e-fauna.html` usa `flora-fauna.js` e il lettore condiviso `csv.js` per richiedere il CSV pubblicato a ogni apertura.
+
+Le colonne sono `nome`, `categoria`, `tipo`, `descrizione`. La categoria deve essere Flora o Fauna. Le schede locali restano disponibili in caso di errore. Il riquadro iNaturalist è indipendente dal foglio.
+
+## Meteo Open-Meteo
+
+La home usa `meteo.js` per richiedere condizioni attuali stimate da [Open-Meteo](https://open-meteo.com/en/docs) per Puerto Iguazú e Foz do Iguaçu.
+
+L’endpoint `https://api.open-meteo.com/v1/forecast` riceve coordinate, fuso automatico e campi `temperature_2m`, `relative_humidity_2m`, `weather_code`, `wind_speed_10m`. Le schede gestiscono separatamente gli errori. I dati sono attribuiti a Open-Meteo con licenza CC BY 4.0. Il servizio gratuito è destinato a usi non commerciali secondo i [termini](https://open-meteo.com/en/terms).

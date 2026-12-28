@@ -7,6 +7,7 @@
     <title>Iguazú — guida alle cascate</title>
     <link rel="stylesheet" href="stili.css">
     <script src="script.js" defer></script>
+    <script src="meteo.js" defer></script>
   </head>
   <body>
     <a class="salta" href="#contenuto">Vai al contenuto</a>
@@ -31,10 +32,26 @@
       <section class="sezione-intro">
         <div class="intestazione-sezione"><p class="soprattitolo">Esplora Iguazú</p><h2>Tre prospettive<br>sullo stesso luogo</h2></div>
         <div class="griglia">
-          <a class="scheda" href="cascate.html"><span>01 / PAESAGGIO</span><h3>Le cascate</h3><p>Scopri il fiume e i salti d’acqua che segnano il confine.</p><b aria-hidden="true">↗</b></a>
-          <a class="scheda" href="percorsi.html"><span>02 / ESPLORAZIONE</span><h3>Percorsi</h3><p>Confronta i sentieri dal lato argentino e da quello brasiliano.</p><b aria-hidden="true">↗</b></a>
-          <a class="scheda" href="flora-e-fauna.html"><span>03 / BIODIVERSITÀ</span><h3>Flora e fauna</h3><p>Incontra alcune specie della foresta subtropicale.</p><b aria-hidden="true">↗</b></a>
+          <a class="scheda" href="cascate.html"><span>PAESAGGIO</span><h3>Le cascate</h3><p>Scopri il fiume e i salti d’acqua che segnano il confine.</p><b aria-hidden="true">↗</b></a>
+          <a class="scheda" href="percorsi.html"><span>ESPLORAZIONE</span><h3>Percorsi</h3><p>Confronta i sentieri dal lato argentino e da quello brasiliano.</p><b aria-hidden="true">↗</b></a>
+          <a class="scheda" href="flora-e-fauna.html"><span>BIODIVERSITÀ</span><h3>Flora e fauna</h3><p>Incontra alcune specie della foresta subtropicale.</p><b aria-hidden="true">↗</b></a>
         </div>
+      </section>
+      <section class="meteo" aria-labelledby="titolo-meteo">
+        <p class="soprattitolo">Condizioni locali</p>
+        <h2 id="titolo-meteo">Il meteo a Iguazú</h2>
+        <p>Condizioni attuali stimate per le due città vicine alle cascate.</p>
+        <div class="griglia-meteo">
+          <article class="scheda-meteo" data-meteo="-25.597,-54.578">
+            <p class="soprattitolo">Argentina</p><h3>Puerto Iguazú</h3>
+            <p class="risultato-meteo" role="status">Caricamento del meteo…</p>
+          </article>
+          <article class="scheda-meteo" data-meteo="-25.516,-54.585">
+            <p class="soprattitolo">Brasile</p><h3>Foz do Iguaçu</h3>
+            <p class="risultato-meteo" role="status">Caricamento del meteo…</p>
+          </article>
+        </div>
+        <p class="fonte">Dati meteorologici di <a href="https://open-meteo.com/">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>. Le condizioni sono stime da modelli meteorologici.</p>
       </section>
     </main>
     <footer><span>Iguazú / guida</span><span>Progetto didattico · Ipermedia e sviluppo web</span></footer>

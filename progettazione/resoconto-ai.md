@@ -11,15 +11,21 @@
 
 ## Sessione 2
 
-- Ho chiesto all’AI di visualizzare sempre in maiuscolo il font Copasetic NF. L’AI ha controllato i selettori che usano il font e aggiunto `text-transform: uppercase` nel CSS condiviso per marchio, titoli e altri elementi che lo utilizzano. Il testo nel markup resta invariato.
-- Ho verificato tramite ricerca nel CSS gli elementi associati al font. Non ho eseguito una verifica visiva nel browser.
-
-## Sessione 3
-
-- Ho chiesto all’AI di aggiungere al menu un collegamento alla pagina iniziale. È stato inserito come prima voce del menu nelle quattro pagine HTML, con `aria-current="page"` nella home.
+- Ho aggiunto al menu un collegamento alla pagina iniziale. È stato inserito come prima voce del menu nelle quattro pagine HTML, con `aria-current="page"` nella home.
 - Ho controllato i collegamenti nel markup. Non ho eseguito una prova visiva nel browser.
-
-## Sessione 3
-
-- Ho chiesto all’AI di chiamare “Home” il collegamento alla pagina iniziale nel menu. L’AI ha aggiornato le quattro pagine HTML, mantenendo il collegamento a `index.html`.
+- Ho chiamato “Home” il collegamento alla pagina iniziale nel menu. L’AI ha aggiornato le quattro pagine HTML, mantenendo il collegamento a `index.html`.
 - Ho verificato la presenza della nuova etichetta nei file. Non sono emersi problemi.
+- Ho allaragato il testo nella pagina delle cascate a tutto schermo. L’AI ha aggiunto una regola CSS specifica per schermi da 1000 px in su, con testo fino a 1050 px. Le altre pagine e il layout mobile mantengono le larghezze precedenti.
+- La modifica è stata controllata nel codice. La verifica visiva nel browser resta da fare.
+- Ho eliminato i numeri iniziali delle pagine. L’AI ha rimosso i prefissi 01, 02 e 03 dalle intestazioni e dalle schede della home.
+- Ho verificato nel codice che i prefissi non fossero più presenti.
+- Ho creato il foglio Google seguendo le indicazioni dell’AI e fornito il link CSV pubblicato.
+- con l’AI ho collegato `percorsi.html` al foglio tramite `percorsi.js`, mantenendo le schede locali come riserva in caso di errore. Ha documentato i campi in `dati/SCHEMA.md`.
+- Ho verificato la sintassi JavaScript con `node --check`. Il caricamento effettivo del CSV nel browser resta da verificare.
+- Ho fornito all’AI il CSV pubblicato per flora e fauna.
+- L’AI ha condiviso il lettore CSV tra le due pagine e previsto le schede locali in caso di errore. Ha aggiornato lo schema dei dati.
+- La sintassi dei file JavaScript viene controllata con `node --check`. Il caricamento effettivo del foglio nel browser resta da verificare.
+
+- Ho aggiunto in fondo alla home il meteo dei lati argentino e brasiliano. L’AI ha scelto Open-Meteo e creato due richieste per Puerto Iguazú e Foz do Iguaçu.
+- Abbiamo aggiunto temperatura, condizioni, umidità e vento con messaggi di caricamento ed errore, attribuzione e layout adattabile. Il servizio gratuito è destinato a usi non commerciali.
+- Ho verificato la sintassi JavaScript e due risposte effettive dell’API per le località. La visualizzazione nel browser resta da verificare.

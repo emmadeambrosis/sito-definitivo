@@ -32,7 +32,7 @@ if (sightingsSection) {
   const sightingsList = document.querySelector('#elenco-avvistamenti');
   const sightingsStatus = document.querySelector('#stato-avvistamenti');
   const refreshButton = document.querySelector('#aggiorna-avvistamenti');
-  const apiEndpoint = 'https://api.inaturalist.org/v2/observations/species_counts';
+  const apiEndpoint = 'https://api.inaturalist.org/v1/observations/species_counts';
   const park = { latitude: '-25.6953', longitude: '-54.4367', radiusKm: '25' };
   let lastRequestAt = 0;
 
@@ -49,13 +49,12 @@ if (sightingsSection) {
       d1: dateOnly(firstDay),
       d2: dateOnly(today),
       quality_grade: 'research',
-      license: 'CC-BY-NC',
+      taxon_id: '1',
       rank: 'species',
       locale: 'it',
       per_page: '6',
       page: '1'
     });
-    params.append('iconic_taxa[]', 'Animalia');
     return `${apiEndpoint}?${params.toString()}`;
   };
 

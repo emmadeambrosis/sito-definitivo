@@ -62,6 +62,10 @@ h2 { margin-bottom: 0; font: 400 clamp(2.4rem, 5vw, 4.5rem)/1 var(--font-titoli)
 .pagina-larga { width: min(100% - 12vw, var(--larghezza)); }
 .pagina > h1 { margin-bottom: 1rem; }
 .pagina > .introduzione { max-width: 720px; margin: 1.5rem 0 2.5rem; }
+@media (min-width: 1000px) {
+  .pagina-cascate { width: min(100% - 12vw, var(--larghezza)); }
+  .pagina-cascate > .introduzione { max-width: 1050px; }
+}
 .immagine-grande { min-height: 430px; margin: 2.5rem 0 .8rem; }
 .foto-intro { display: block; width: 100%; height: auto; object-fit: cover; }
 .lato-parco { padding: 2.5rem 0 3rem; border-top: 1px solid #153b3230; }
@@ -135,3 +139,15 @@ footer span:first-child { font: 400 1rem var(--font-titoli); }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+
+.meteo { padding: 4rem max(6vw, calc((100vw - var(--larghezza))/2)); }
+.meteo > p:not(.soprattitolo) { margin-top: 1rem; }
+.griglia-meteo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.scheda-meteo { background: #10939112; padding: 1.5rem; border-top: 2px solid var(--secondario-testo); }
+.scheda-meteo .soprattitolo { margin-bottom: .5rem; }
+.scheda-meteo h3 { font: 400 1.8rem/1.1 var(--font-titoli); text-transform: uppercase; }
+.risultato-meteo { margin-bottom: 0; }
+@media (max-width: 760px) {
+  .meteo { padding: 3rem 5vw; }
+  .griglia-meteo { grid-template-columns: 1fr; }
+}
