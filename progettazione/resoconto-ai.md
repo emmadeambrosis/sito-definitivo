@@ -37,3 +37,11 @@
 - Ho aggiornato alcuni titoli che non mi convincevano.
 - Durante le modifiche ho controllato la sintassi dei file JavaScript e verificato i percorsi delle immagini nel codice.
 
+## Sessione 4
+
+- Ho aggiornato con l’AI [dati/SCHEMA.md](../dati/SCHEMA.md). Abbiamo letto i due CSV pubblicati e documentato campi, tipi, esempi, chiavi, relazioni, aggiornamenti e schema Mermaid. Al momento della verifica erano presenti 5 percorsi e 5 record di flora e fauna.
+- Ho aggiornato il [README](../README.md) con l’indirizzo pubblico, la descrizione delle quattro pagine, i Fogli Google e i servizi integrati. L’AI ha verificato che l’indirizzo GitHub Pages restituisse la home.
+- Ho specificato che tutte le fotografie sono state scattate da me. L’AI ha aggiunto l’attribuzione al README e ai footer delle quattro pagine e rimosso la nota sulle future attribuzioni.
+- Ho chiesto di eliminare le sostituzioni automatiche di “Tucano” e “Scimmia cai” in `flora-fauna.js`. Il CSV pubblico conteneva già “Mariposa 88” e “Urraca”, con tipi e descrizioni corrispondenti. L’AI ha rimosso le sostituzioni e verificato la sintassi con `node --check flora-fauna.js`. Non è stato necessario modificare il foglio.
+- Ho verificato con l’AI che `git diff --check` non segnalasse errori di spaziatura. In questa sessione non è stata eseguita una prova visiva delle pagine nel browser.
+

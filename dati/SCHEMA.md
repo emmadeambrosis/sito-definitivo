@@ -1,40 +1,64 @@
 # Scheda dei dati
 
-> Bozza: la sorgente verrà scelta dopo la ricerca delle fonti. I campi seguenti sono un’ipotesi da validare, non dati pubblicati.
+I dati delle schede provengono da due Fogli Google pubblicati in formato CSV. Le quantità seguenti si riferiscono alle righe dati dei CSV verificati, esclusa l’intestazione, e possono cambiare con gli aggiornamenti.
 
-## Entità: percorso
+## Percorsi
 
-| Campo | Tipo | Esempio | Note |
+Fonte [CSV dei percorsi](https://docs.google.com/spreadsheets/d/e/2PACX-1vRhg9LqC6J04oPJyvgOFHcGdw03RyRuw06CGWZGPqP7vPDjb6TT51O6wDjSLQscq5um4wVYLN_JZx4E/pub?gid=0&single=true&output=csv), letto da `percorsi.js` tramite `csv.js` per `percorsi.html`.
+
+| Campo | Tipo nel CSV | Esempio | Uso |
 |---|---|---|---|
-| `id` | stringa | `sentiero-esempio` | Chiave univoca |
-| `nome` | stringa | `Nome da verificare` | Nome ufficiale del percorso |
-| `lato` | stringa | `Argentina` | Area geografica |
-| `distanza_km` | numero | `2.5` | Unità in chilometri |
-| `difficolta` | stringa | `facile` | Valore controllato |
-| `descrizione` | stringa | `Descrizione da verificare` | Testo breve |
+| `nome` | stringa | `Paseo Superior` | Titolo della scheda |
+| `paese` | stringa | `Argentina` | Raggruppamento in Argentina o Brasile |
+| `parco` | stringa | `Parque Nacional Iguazú` | Nome del parco |
+| `tipo` | stringa | `Passeggiata` | Etichetta del percorso |
+| `distanza` | stringa, anche vuota | `1,85 km` | Valore con unità; assente per Trilha das Cataratas |
+| `descrizione` | stringa | `Passerelle e scale avvicinano ad alcuni salti.` | Testo della scheda |
+| `link` | stringa URL, facoltativa | `https://cataratasdoiguacu.com.br/o-passeio/` | Collegamento ai dettagli ufficiali |
 
-## Relazioni e quantità
+Sono presenti **5 record**, di cui 3 per l’Argentina e 2 per il Brasile. Il codice richiede le intestazioni `nome`, `paese` e `descrizione` e mostra le righe con nome e paese riconosciuto. La distanza resta testo, anche quando contiene una virgola decimale.
 
-Per la prima versione si prevede un elenco di percorsi indipendenti, ciascuno identificato da `id`. Quantità e campi saranno confermati con la fonte dati.
+## Flora e fauna
+
+Fonte [CSV di flora e fauna](https://docs.google.com/spreadsheets/d/e/2PACX-1vSZhFP0qFyXLGpx-8XTLUOxwKrwHj7_Dnw9gmOP8gKZD56gSRNIrRstYAoiifHYwRNxOnNzq2LMdQK-/pub?gid=0&single=true&output=csv), letto da `flora-fauna.js` tramite `csv.js` per `flora-e-fauna.html`.
+
+| Campo | Tipo nel CSV | Esempio | Uso |
+|---|---|---|---|
+| `nome` | stringa | `Coatì` | Titolo della scheda |
+| `categoria` | stringa | `Fauna` | Raggruppamento Flora o Fauna |
+| `tipo` | stringa | `Mammifero` | Etichetta descrittiva |
+| `descrizione` | stringa | `Un grande albero della selva paranaense, che può raggiungere circa 40 metri d’altezza.` | Testo della scheda |
+
+Sono presenti **5 record**, di cui 2 di flora e 3 di fauna. Il codice richiede tutte e quattro le intestazioni e mostra le righe con nome e categoria riconosciuta. Il riquadro iNaturalist usa una fonte separata.
+
+## Chiavi e relazioni
+
+I CSV non contengono identificatori univoci espliciti. `nome` è un’etichetta e non ha un vincolo di unicità. Non sono presenti chiavi esterne o relazioni tra i due fogli. `paese` e `categoria` sono usati per raggruppare le schede.
 
 ## Aggiornamento e visualizzazione
 
-- **Chi aggiorna:** da definire in base alla sorgente scelta.
-- **Come:** da definire; preferibilmente CSV pubblicato da un foglio Google.
-- **Che cosa mostra la pagina:** elenco di percorsi con distanza, difficoltà e descrizione.
-- **Stati richiesti:** caricamento, dati disponibili, nessun dato, errore.
-- **Fonte e licenza:** da individuare e citare nella pagina.
+- **Responsabile** L’autrice del progetto ha creato e modificato i fogli Google.
+- **Come** Le modifiche si effettuano nei fogli Google. Le pagine richiedono i CSV pubblicati a ogni caricamento, senza cache del browser. La pubblicazione deve restare attiva perché le modifiche siano disponibili al sito.
+- **Stati** Durante la richiesta è mostrato il messaggio iniziale. Il codice gestisce anche dati vuoti ed errori. In caso di errore restano visibili le schede locali dell’HTML.
+- **Fonti dei contenuti** I riferimenti ai parchi e alla biodiversità sono riportati nelle pagine e nel `README.md`. I CSV non dichiarano una licenza nei campi pubblicati.
 
 ## Schema
 
 ```mermaid
 erDiagram
   PERCORSO {
-    string id PK
     string nome
-    string lato
-    number distanza_km
-    string difficolta
+    string paese
+    string parco
+    string tipo
+    string distanza
+    string descrizione
+    string link
+  }
+  FLORA_FAUNA {
+    string nome
+    string categoria
+    string tipo
     string descrizione
   }
 ```
@@ -50,20 +74,6 @@ erDiagram
 - **Privacy:** il sito non mostra nomi degli osservatori né coordinate precise.
 - **Fonte e licenza:** [iNaturalist API](https://api.inaturalist.org/v1/docs/); si mostrano conteggi aggregati senza immagini. Le licenze dei singoli record sono indicate su iNaturalist.
 - **Stati della sezione:** caricamento, risultati, nessun risultato e errore; il problema dell’API resta confinato al riquadro.
-
-## Percorsi da Google Fogli
-
-La pagina `percorsi.html` legge il CSV pubblicato dal foglio Google tramite `percorsi.js`.
-
-Le intestazioni previste sono `nome`, `paese`, `parco`, `tipo`, `distanza`, `descrizione`, `link`. Sono necessari `nome`, `paese` e `descrizione`. I paesi visualizzati sono Argentina e Brasile.
-
-I dati sono richiesti a ogni caricamento della pagina. In caso di errore rimangono visibili le schede della bozza HTML con un messaggio di avviso. Il nome del parco è riportato nelle intestazioni delle due sezioni.
-
-## Flora e fauna da Google Fogli
-
-La pagina `flora-e-fauna.html` usa `flora-fauna.js` e il lettore condiviso `csv.js` per richiedere il CSV pubblicato a ogni apertura.
-
-Le colonne sono `nome`, `categoria`, `tipo`, `descrizione`. La categoria deve essere Flora o Fauna. Le schede locali restano disponibili in caso di errore. Il riquadro iNaturalist è indipendente dal foglio.
 
 ## Meteo Open-Meteo
 

@@ -1,12 +1,6 @@
 const foglioSpecie = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSZhFP0qFyXLGpx-8XTLUOxwKrwHj7_Dnw9gmOP8gKZD56gSRNIrRstYAoiifHYwRNxOnNzq2LMdQK-/pub?gid=0&single=true&output=csv';
 
 function creaSchedaSpecie(dati) {
-  if (dati.categoria.toLowerCase() === 'fauna' && dati.nome.toLowerCase() === 'tucano') {
-    dati = { ...dati, nome: 'Mariposa 88', tipo: 'INSETTO', descrizione: 'Questa farfalla deve il suo nome al disegno sulle ali, che ricorda il numero 88.' };
-  }
-  if (dati.categoria.toLowerCase() === 'fauna' && dati.nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase() === 'scimmia cai') {
-    dati = { ...dati, nome: 'Urraca', tipo: 'UCCELLO', descrizione: 'L’urraca (Cyanocorax chrysops) è un uccello della famiglia dei corvidi, presente nella foresta di Iguazú.' };
-  }
   const articolo = document.createElement('article');
   articolo.className = 'specie';
   let spazio;
