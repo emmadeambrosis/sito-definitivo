@@ -4,9 +4,41 @@ const foglioPercorsi = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRhg9LqC
 function creaSchedaPercorso(dati) {
   const articolo = document.createElement('article');
   articolo.className = 'card-percorso';
-  const spazio = document.createElement('div');
-  spazio.className = 'immagine-vuota immagine-card';
-  spazio.textContent = 'Immagine';
+  let spazio;
+  const nome = dati.nome.trim().toLowerCase();
+  if (nome === 'trilha ytepopo') {
+    spazio = document.createElement('img');
+    spazio.className = 'foto-percorso';
+    spazio.src = 'immagini/trilha-ytepopo.jpg';
+    spazio.alt = 'Felci e vegetazione della foresta lungo la Trilha Ytepopo';
+    spazio.width = 1800;
+    spazio.height = 1350;
+  } else if (nome === 'trilha das cataratas') {
+    spazio = document.createElement('img');
+    spazio.className = 'foto-percorso';
+    spazio.src = 'immagini/trilha-das-cataratas.jpg';
+    spazio.alt = 'Cascate e arcobaleno tra le rocce verdi';
+    spazio.width = 1800;
+    spazio.height = 1350;
+  } else if (nome === 'garganta del diablo') {
+    spazio = document.createElement('img');
+    spazio.className = 'foto-percorso';
+    spazio.src = 'immagini/garganta-del-diablo.jpg';
+    spazio.alt = 'Cascate e nebbiolina nella Garganta del Diablo';
+    spazio.width = 1800;
+    spazio.height = 1350;
+  } else if (nome === 'paseo superior' || nome === 'paseo inferior') {
+    spazio = document.createElement('img');
+    spazio.className = 'foto-percorso';
+    spazio.src = nome === 'paseo superior' ? 'immagini/paseo-superior.jpg' : 'immagini/paseo-inferior.jpg';
+    spazio.alt = nome === 'paseo superior' ? 'Veduta delle cascate sopra la foresta dal Paseo Superior' : 'Veduta delle cascate e della foresta dal Paseo Inferior';
+    spazio.width = 1800;
+    spazio.height = 1350;
+  } else {
+    spazio = document.createElement('div');
+    spazio.className = 'immagine-vuota immagine-card';
+    spazio.textContent = 'Immagine';
+  }
   const corpo = document.createElement('div');
   corpo.className = 'testo-card';
   const etichetta = document.createElement('span');

@@ -35,7 +35,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--secondario-test
 
 main { min-height: 70vh; }
 .apertura { width: min(100% - 12vw, var(--larghezza)); margin: 0 auto; padding: clamp(3.5rem, 8vw, 7rem) 0 5rem; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); }
-.testo-apertura { padding: 1rem 0; }
+.testo-apertura { padding: 1rem 0; min-width: 0; }
 .soprattitolo, .etichetta { margin: 0 0 1.1rem; color: var(--secondario-testo); font-size: .72rem; font-weight: 700; letter-spacing: .15em; line-height: 1.5; text-transform: uppercase; }
 h1, h2, h3 { margin-top: 0; line-height: 1.05; }
 h1 { margin-bottom: 1.5rem; font: 400 clamp(3.6rem, 8vw, 7rem)/.95 var(--font-titoli); letter-spacing: .01em; }
@@ -45,7 +45,7 @@ h1 em { color: var(--secondario-testo); font-style: normal; }
 .invito span { color: var(--secondario-testo); font-size: 1.2rem; }
 .fonte, .nota-fonti { margin: 1.2rem 0 0; font-size: .76rem; }
 .fonte a, .nota-fonti a { text-underline-offset: 3px; }
-.immagine-vuota { min-height: 360px; display: grid; place-items: center; padding: 1rem; color: #53675c; background: var(--carta); border: 1px solid #153b3222; font-size: .75rem; letter-spacing: .1em; text-align: center; text-transform: uppercase; }
+.foto-apertura { display: block; width: 100%; height: auto; max-height: 620px; object-fit: cover; }
 .sezione-intro { padding: 5rem max(6vw, calc((100vw - var(--larghezza))/2)) 6rem; background: #10939112; }
 .intestazione-sezione { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 2rem; }
 .intestazione-sezione .soprattitolo { margin-bottom: .8rem; }
@@ -75,6 +75,7 @@ h2 { margin-bottom: 0; font: 400 clamp(2.4rem, 5vw, 4.5rem)/1 var(--font-titoli)
 .percorsi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .card-percorso { background: #10939112; }
 .immagine-card { min-height: 170px; border: 0; }
+.foto-percorso { display: block; width: 100%; height: 170px; object-fit: cover; }
 .testo-card { padding: 1.25rem; }
 .testo-card .etichetta { display: block; margin: 0 0 .6rem; font-size: .62rem; }
 .testo-card h3, .testo-specie h3 { margin: 0 0 .6rem; font: 400 1.8rem/1.1 var(--font-titoli); }
@@ -107,6 +108,9 @@ h2 { margin-bottom: 0; font: 400 clamp(2.4rem, 5vw, 4.5rem)/1 var(--font-titoli)
 .schede-specie { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .specie { background: #10939112; }
 .immagine-specie { min-height: 200px; border: 0; }
+.foto-specie { display: block; width: 100%; height: 200px; object-fit: cover; }
+.foto-mariposa { object-position: center 35%; }
+.foto-urraca { object-position: center 40%; }
 .testo-specie { padding: 1.25rem; }
 .testo-specie > span { display: block; margin-bottom: .55rem; font-size: .62rem; }
 footer { min-height: 78px; padding: 1.1rem max(6vw, calc((100vw - var(--larghezza))/2)); display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid #153b3226; font-size: .76rem; }
@@ -122,7 +126,7 @@ footer span:first-child { font: 400 1rem var(--font-titoli); }
   .marchio span { font-size: .58rem; }
   .js .menu-principale { right: 5vw; }
   .apertura { width: min(100% - 10vw, var(--larghezza)); padding: 3.8rem 0; grid-template-columns: 1fr; gap: 2rem; }
-  .immagine-vuota { min-height: 280px; }
+  .foto-apertura { max-height: none; }
   .sezione-intro { padding: 3.5rem 5vw 4rem; }
   .intestazione-sezione { align-items: flex-start; flex-direction: column; gap: .75rem; }
   .griglia, .percorsi, .schede-specie { grid-template-columns: 1fr; }
@@ -133,6 +137,8 @@ footer span:first-child { font: 400 1rem var(--font-titoli); }
   .foto-intro { min-height: 0; height: auto; }
   .lato-parco { padding: 2rem 0 2.5rem; }
   .immagine-card, .immagine-specie { min-height: 220px; }
+  .foto-specie { height: 220px; }
+  .foto-percorso { height: 220px; }
   .intestazione-avvistamenti { align-items: flex-start; flex-direction: column; }
   .elenco-avvistamenti { grid-template-columns: 1fr; }
   footer { padding: 1rem 5vw; align-items: flex-start; flex-direction: column; justify-content: center; }

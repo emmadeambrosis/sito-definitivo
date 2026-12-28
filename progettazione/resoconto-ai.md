@@ -29,3 +29,11 @@
 - Ho aggiunto in fondo alla home il meteo dei lati argentino e brasiliano. L’AI ha scelto Open-Meteo e creato due richieste per Puerto Iguazú e Foz do Iguaçu.
 - Abbiamo aggiunto temperatura, condizioni, umidità e vento con messaggi di caricamento ed errore, attribuzione e layout adattabile. Il servizio gratuito è destinato a usi non commerciali.
 - Ho verificato la sintassi JavaScript e due risposte effettive dell’API per le località. La visualizzazione nel browser resta da verificare.
+
+## Sessione 3
+
+- Ho fornito all'Ai le immagini da inserire all'interno del sito.
+- Ho sistemato alcuni dati all'interno dei Fogli Google e mi sono assicurata che il collegamento funzionasse.
+- Ho aggiornato alcuni titoli che non mi convincevano.
+- Durante le modifiche ho controllato la sintassi dei file JavaScript e verificato i percorsi delle immagini nel codice.
+
