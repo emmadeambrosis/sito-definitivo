@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Sei specie tra flora e fauna della foresta intorno alle cascate dell’Iguazú.">
+    <title>Flora e fauna — Iguazú</title><link rel="stylesheet" href="stili.css"><script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="salta" href="#contenuto">Vai al contenuto</a>
+    <header class="testata"><a class="marchio" href="index.html">Iguazú<span> / guida</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principale" aria-label="Apri il menu"><span></span><span></span></button><nav id="menu-principale" class="menu-principale" aria-label="Navigazione principale"><a href="index.html">Home</a><a href="cascate.html">Le cascate</a><a href="percorsi.html">Percorsi</a><a aria-current="page" href="flora-e-fauna.html">Flora e fauna</a></nav></header>
+    <main id="contenuto" class="pagina pagina-larga">
+      <p class="soprattitolo">03 / Biodiversità</p><h1>Vita nella<br><em>foresta.</em></h1>
+      <p class="introduzione">La foresta subtropicale intorno alle cascate ospita una ricca varietà di specie. Eccone sei per iniziare a esplorare questo ecosistema.</p>
+      <section class="catalogo"><div class="intestazione-catalogo"><p class="soprattitolo">Fauna · 03 specie</p><h2>Tra chiome e sentieri</h2></div><div class="schede-specie">
+        <article class="specie"><div class="immagine-vuota immagine-specie" aria-label="Spazio immagine del coatì">Immagine</div><div class="testo-specie"><span>FAUNA / MAMMIFERO</span><h3>Coatì</h3><p>Un mammifero curioso della foresta; i coatì sono tra gli animali che si possono incontrare al parco. Osservali senza avvicinarti e non dar loro cibo.</p></div></article>
+        <article class="specie"><div class="immagine-vuota immagine-specie" aria-label="Spazio immagine della scimmia caì">Immagine</div><div class="testo-specie"><span>FAUNA / MAMMIFERO</span><h3>Scimmia caì</h3><p>Agile tra i rami, vive nella vegetazione arborea del parco, dove può essere avvistata insieme ad altre specie della foresta.</p></div></article>
+        <article class="specie"><div class="immagine-vuota immagine-specie" aria-label="Spazio immagine del tucano">Immagine</div><div class="testo-specie"><span>FAUNA / UCCELLO</span><h3>Tucano</h3><p>Il suo profilo colorato è una presenza riconoscibile tra le chiome. Nel parco sono segnalate diverse specie di tucani.</p></div></article>
+      </div></section>
+      <section class="avvistamenti" aria-labelledby="titolo-avvistamenti" data-avvistamenti>
+        <div class="intestazione-avvistamenti">
+          <div><p class="soprattitolo">Dati aggiornati online</p><h2 id="titolo-avvistamenti">Avvistamenti recenti</h2></div>
+          <button class="bottone bottone-aggiorna" id="aggiorna-avvistamenti" type="button" aria-controls="elenco-avvistamenti">Aggiorna</button>
+        </div>
+        <p class="descrizione-avvistamenti">Specie animali osservate negli ultimi 30 giorni entro 25 km dalle cascate. L’elenco si aggiorna quando apri la pagina o premi “Aggiorna”.</p>
+        <p class="stato-api" id="stato-avvistamenti" role="status" aria-live="polite">Caricamento degli avvistamenti…</p>
+        <ul class="elenco-avvistamenti" id="elenco-avvistamenti" aria-label="Specie osservate di recente" aria-busy="true"></ul>
+        <p class="fonte-api">Dati aggregati da <a href="https://www.inaturalist.org/" target="_blank" rel="noreferrer">iNaturalist</a> tramite la sua <a href="https://api.inaturalist.org/v2/docs/" target="_blank" rel="noreferrer">API delle osservazioni</a>. Sono incluse osservazioni con licenza <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.it" target="_blank" rel="noreferrer">CC BY-NC 4.0</a>; non mostriamo nomi degli osservatori né coordinate precise. Le osservazioni sono contributi della community, non una conferma di presenza attuale degli animali.</p>
+      </section>
+      <section class="catalogo"><div class="intestazione-catalogo"><p class="soprattitolo">Flora · 03 specie</p><h2>Le piante della selva</h2></div><div class="schede-specie">
+        <article class="specie"><div class="immagine-vuota immagine-specie" aria-label="Spazio immagine del palmito">Immagine</div><div class="testo-specie"><span>FLORA / PALMA</span><h3>Palmito</h3><p>Una palma nativa della foresta atlantica, nota anche come palmito-juçara. È una delle specie vegetali caratteristiche della regione.</p></div></article>
+        <article class="specie"><div class="immagine-vuota immagine-specie" aria-label="Spazio immagine del palo rosa">Immagine</div><div class="testo-specie"><span>FLORA / ALBERO</span><h3>Palo rosa</h3><p>Un grande albero della selva paranaense, che può raggiungere circa 40 metri d’altezza.</p></div></article>
+        <article class="specie"><div class="immagine-vuota immagine-specie" aria-label="Spazio immagine di laurel e guatambú">Immagine</div><div class="testo-specie"><span>FLORA / ALBERI</span><h3>Laurel e guatambú</h3><p>Alberi citati tra le formazioni vegetali del parco, dove la composizione della foresta cambia da un’area all’altra.</p></div></article>
+      </div></section>
+      <p class="nota-fonti">Testi riassunti da <a href="https://www.argentina.gob.ar/parquesnacionales/nea/parque-nacional-iguazu/biodiversidad" target="_blank" rel="noreferrer">Parque Nacional Iguazú · Biodiversidad</a> e <a href="https://www.gov.br/icmbio/pt-br/assuntos/unidade-de-conservacao/unidades-de-biomas/mata-atlantica/lista-de-ucs/parna-do-iguacu/pagina/biodiversidade" target="_blank" rel="noreferrer">ICMBio · Biodiversidade</a>. Le immagini saranno aggiunte con relative fonti e licenze.</p>
+    </main>
+    <footer><span>Iguazú / guida</span><a href="index.html">Torna alla pagina iniziale</a></footer>
+  </body>
+</html>

@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --sfondo: #D1C0A6;
+  --testo: #153b32;
+  --secondario: #109391;
+  --secondario-testo: #005653;
+  --carta: #fff;
+  --font-titoli: "Copasetic NF", "Arial Narrow", sans-serif;
+  --font-body: "Inter", Arial, sans-serif;
+  --larghezza: 1180px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--sfondo); color: var(--testo); font-family: var(--font-body); line-height: 1.65; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--secondario-testo); outline-offset: 4px; }
+.salta { position: absolute; z-index: 20; left: 1rem; top: -5rem; padding: .7rem 1rem; background: var(--carta); }
+.salta:focus { top: 1rem; }
+
+.testata { position: sticky; z-index: 10; top: 0; min-height: 78px; padding: .75rem max(6vw, calc((100vw - var(--larghezza))/2)); display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: var(--sfondo); border-bottom: 1px solid #153b3226; }
+.marchio { font: 400 2rem/1 var(--font-titoli); text-decoration: none; letter-spacing: .03em; white-space: nowrap; }
+.marchio span { font: 500 .65rem/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; vertical-align: middle; }
+.menu-toggle { width: 48px; height: 44px; display: inline-flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; border: 1px solid var(--testo); border-radius: 50%; color: var(--testo); background: transparent; cursor: pointer; }
+.menu-toggle span { display: block; width: 18px; height: 1px; background: currentColor; transition: transform .18s ease; }
+.menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+.menu-principale { display: flex; gap: 1.5rem; }
+.menu-principale a { text-decoration: none; font-size: .88rem; }
+.menu-principale a:hover, .menu-principale a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--secondario-testo); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.js .menu-principale { display: none; position: absolute; top: calc(100% + 1px); right: max(6vw, calc((100vw - var(--larghezza))/2)); min-width: 220px; padding: .65rem 1.2rem; background: var(--sfondo); border: 1px solid #153b3226; box-shadow: 0 12px 24px #153b3218; flex-direction: column; gap: 0; }
+.js .menu-principale.menu-aperto { display: flex; }
+.js .menu-principale a { padding: .65rem 0; }
+
+main { min-height: 70vh; }
+.apertura { width: min(100% - 12vw, var(--larghezza)); margin: 0 auto; padding: clamp(3.5rem, 8vw, 7rem) 0 5rem; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); }
+.testo-apertura { padding: 1rem 0; }
+.soprattitolo, .etichetta { margin: 0 0 1.1rem; color: var(--secondario-testo); font-size: .72rem; font-weight: 700; letter-spacing: .15em; line-height: 1.5; text-transform: uppercase; }
+h1, h2, h3 { margin-top: 0; line-height: 1.05; }
+h1 { margin-bottom: 1.5rem; font: 400 clamp(3.6rem, 8vw, 7rem)/.95 var(--font-titoli); letter-spacing: .01em; }
+h1 em { color: var(--secondario-testo); font-style: normal; }
+.introduzione { max-width: 620px; margin: 0 0 1.5rem; font-size: clamp(1rem, 1.5vw, 1.16rem); }
+.invito { display: inline-flex; gap: 1.25rem; align-items: center; padding: .55rem 0; border-bottom: 1px solid var(--testo); font-weight: 600; text-decoration: none; }
+.invito span { color: var(--secondario-testo); font-size: 1.2rem; }
+.fonte, .nota-fonti { margin: 1.2rem 0 0; font-size: .76rem; }
+.fonte a, .nota-fonti a { text-underline-offset: 3px; }
+.immagine-vuota { min-height: 360px; display: grid; place-items: center; padding: 1rem; color: #53675c; background: var(--carta); border: 1px solid #153b3222; font-size: .75rem; letter-spacing: .1em; text-align: center; text-transform: uppercase; }
+.sezione-intro { padding: 5rem max(6vw, calc((100vw - var(--larghezza))/2)) 6rem; background: #10939112; }
+.intestazione-sezione { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 2rem; }
+.intestazione-sezione .soprattitolo { margin-bottom: .8rem; }
+h2 { margin-bottom: 0; font: 400 clamp(2.4rem, 5vw, 4.5rem)/1 var(--font-titoli); }
+.griglia { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.scheda { min-height: 225px; padding: 1.5rem; position: relative; background: var(--sfondo); text-decoration: none; transition: transform .2s ease; }
+.scheda:hover { transform: translateY(-4px); }
+.scheda > span, .testo-specie > span { color: var(--secondario-testo); font-size: .68rem; font-weight: 700; letter-spacing: .12em; }
+.scheda h3 { margin: 1rem 0 .45rem; font: 400 2rem/1 var(--font-titoli); }
+.scheda p { max-width: 290px; margin: 0; color: var(--testo); font-size: .92rem; }
+.scheda b { position: absolute; right: 1.5rem; bottom: 1.2rem; color: var(--secondario-testo); }
+
+.pagina { width: min(100% - 12vw, 900px); min-height: calc(100vh - 156px); margin: 0 auto; padding: clamp(4rem, 8vw, 7rem) 0; }
+.pagina-larga { width: min(100% - 12vw, var(--larghezza)); }
+.pagina > h1 { margin-bottom: 1rem; }
+.pagina > .introduzione { max-width: 720px; margin: 1.5rem 0 2.5rem; }
+.immagine-grande { min-height: 430px; margin: 2.5rem 0 .8rem; }
+.foto-intro { display: block; width: 100%; height: auto; object-fit: cover; }
+.lato-parco { padding: 2.5rem 0 3rem; border-top: 1px solid #153b3230; }
+.titolo-lato { margin-bottom: 1.7rem; }
+.titolo-lato .soprattitolo { margin-bottom: .65rem; }
+.titolo-lato h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
+.percorsi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.card-percorso { background: #10939112; }
+.immagine-card { min-height: 170px; border: 0; }
+.testo-card { padding: 1.25rem; }
+.testo-card .etichetta { display: block; margin: 0 0 .6rem; font-size: .62rem; }
+.testo-card h3, .testo-specie h3 { margin: 0 0 .6rem; font: 400 1.8rem/1.1 var(--font-titoli); }
+.testo-card p, .testo-specie p { margin: 0 0 1rem; font-size: .87rem; line-height: 1.6; }
+.testo-card a { display: inline-block; font-size: .78rem; font-weight: 600; text-underline-offset: 3px; }
+.bottone { display: inline-flex; gap: 1.3rem; margin-top: 1.5rem; padding: .8rem 1.1rem; border: 1px solid var(--testo); text-decoration: none; font-size: .86rem; font-weight: 600; }
+.bottone:hover { color: var(--sfondo); background: var(--testo); }
+.nota-fonti { margin-top: 2rem; max-width: 760px; }
+.avvistamenti { margin: 4rem 0 1rem; padding: 2.5rem 0 0; border-top: 1px solid #153b3230; }
+.intestazione-avvistamenti { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; }
+.intestazione-avvistamenti .soprattitolo { margin-bottom: .65rem; }
+.intestazione-avvistamenti h2 { font-size: clamp(2.1rem, 4vw, 3.5rem); }
+.descrizione-avvistamenti { max-width: 680px; margin: 1rem 0 1.5rem; }
+.bottone-aggiorna { margin: 0 0 .25rem; background: transparent; color: var(--testo); font: inherit; cursor: pointer; }
+.bottone-aggiorna:hover { color: var(--sfondo); background: var(--testo); }
+.bottone-aggiorna:disabled { opacity: .65; cursor: wait; }
+.stato-api { min-height: 1.6em; margin: 0 0 1rem; font-size: .9rem; }
+.elenco-avvistamenti { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.scheda-avvistamento { height: 100%; padding: 1.25rem; background: #10939112; border-top: 3px solid var(--secondario-testo); }
+.scheda-avvistamento h3 { margin: .55rem 0 .25rem; font: 400 1.55rem/1.1 var(--font-titoli); }
+.nome-scientifico { margin: 0 0 .7rem; font-size: .82rem; font-style: italic; }
+.conteggio-osservazioni { margin: 0 0 .8rem; font-size: .88rem; }
+.link-specie { font-size: .82rem; font-weight: 600; text-underline-offset: 3px; }
+.fonte-api { margin: 1.25rem 0 0; max-width: 850px; font-size: .78rem; }
+.fonte-api a { text-underline-offset: 3px; }
+.catalogo { margin-top: 4rem; }
+.intestazione-catalogo { margin-bottom: 1.5rem; }
+.intestazione-catalogo .soprattitolo { margin-bottom: .6rem; }
+.intestazione-catalogo h2 { font-size: clamp(2.1rem, 4vw, 3.5rem); }
+.schede-specie { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.specie { background: #10939112; }
+.immagine-specie { min-height: 200px; border: 0; }
+.testo-specie { padding: 1.25rem; }
+.testo-specie > span { display: block; margin-bottom: .55rem; font-size: .62rem; }
+footer { min-height: 78px; padding: 1.1rem max(6vw, calc((100vw - var(--larghezza))/2)); display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid #153b3226; font-size: .76rem; }
+footer span:first-child { font: 400 1rem var(--font-titoli); }
+
+/* Copasetic NF è sempre visualizzato in maiuscolo. */
+.marchio, h1, h2, .scheda h3, .testo-card h3, .testo-specie h3,
+.scheda-avvistamento h3, footer span:first-child { text-transform: uppercase; }
+
+@media (max-width: 760px) {
+  .testata { min-height: 68px; padding: .6rem 5vw; }
+  .marchio { font-size: 1.75rem; }
+  .marchio span { font-size: .58rem; }
+  .js .menu-principale { right: 5vw; }
+  .apertura { width: min(100% - 10vw, var(--larghezza)); padding: 3.8rem 0; grid-template-columns: 1fr; gap: 2rem; }
+  .immagine-vuota { min-height: 280px; }
+  .sezione-intro { padding: 3.5rem 5vw 4rem; }
+  .intestazione-sezione { align-items: flex-start; flex-direction: column; gap: .75rem; }
+  .griglia, .percorsi, .schede-specie { grid-template-columns: 1fr; }
+  .scheda { min-height: 185px; }
+  .pagina, .pagina-larga { width: min(100% - 10vw, 900px); padding: 4rem 0; }
+  .pagina h1 { font-size: clamp(3.6rem, 16vw, 6rem); }
+  .immagine-grande { min-height: 280px; }
+  .foto-intro { min-height: 0; height: auto; }
+  .lato-parco { padding: 2rem 0 2.5rem; }
+  .immagine-card, .immagine-specie { min-height: 220px; }
+  .intestazione-avvistamenti { align-items: flex-start; flex-direction: column; }
+  .elenco-avvistamenti { grid-template-columns: 1fr; }
+  footer { padding: 1rem 5vw; align-items: flex-start; flex-direction: column; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
