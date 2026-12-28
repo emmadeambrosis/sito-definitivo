@@ -157,3 +157,40 @@ footer span:first-child { font: 400 1rem var(--font-titoli); }
   .meteo { padding: 3rem 5vw; }
   .griglia-meteo { grid-template-columns: 1fr; }
 }
+
+/* Le colonne possono restringersi senza superare la larghezza disponibile. */
+.apertura > *, .griglia > *, .percorsi > *, .schede-specie > *,
+.elenco-avvistamenti > *, .griglia-meteo > * { min-width: 0; }
+.apertura { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.testo-apertura { container-type: inline-size; }
+.testo-apertura h1 { font-size: clamp(2.6rem, 14cqw, 7rem); }
+.griglia, .percorsi, .schede-specie, .elenco-avvistamenti {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+main { overflow-wrap: anywhere; }
+main img { max-width: 100%; }
+.menu-toggle { flex-shrink: 0; }
+.testo-card p, .testo-specie p, .scheda p { font-size: 1rem; }
+.testo-card a, .link-specie { font-size: .95rem; }
+.fonte, .nota-fonti, .fonte-api { font-size: .875rem; }
+.scheda { padding-bottom: 3rem; }
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  .apertura { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding: 3.5rem 0; }
+  .foto-apertura { max-height: 480px; }
+  .griglia, .percorsi, .schede-specie, .elenco-avvistamenti {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .apertura, .griglia, .percorsi, .schede-specie, .elenco-avvistamenti {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  h1, .pagina h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); }
+  h2 { font-size: clamp(2rem, 8vw, 3rem); }
+  .titolo-lato h2, .intestazione-catalogo h2, .intestazione-avvistamenti h2 {
+    font-size: clamp(1.9rem, 7.5vw, 2.8rem);
+  }
+  .bottone { max-width: 100%; flex-wrap: wrap; }
+}
